@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Jurídico · Contratos · Grupo Salta Educação</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;background:#f5f5f3;color:#1a1a18;min-height:100vh}
+.page{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.header{margin-bottom:1.75rem}
+.header h1{font-size:20px;font-weight:600;color:#1a1a18;margin-bottom:4px}
+.header p{font-size:13px;color:#5f5e5a}
+.tabs{display:flex;gap:4px;margin-bottom:1.25rem;border-bottom:1px solid #e0dfd8;padding-bottom:0}
+.tab{padding:8px 16px;font-size:13px;cursor:pointer;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;color:#5f5e5a;background:transparent;position:relative;top:1px;font-family:inherit}
+.tab.active{border-color:#e0dfd8;background:#fff;color:#1a1a18;font-weight:500}
+.tab-content{display:none}.tab-content.active{display:block}
+.year-filters{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.yr-btn{padding:5px 14px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #b4b2a9;border-radius:20px;background:transparent;color:#5f5e5a;font-family:inherit}
+.yr-btn.active{background:#e8e7e0;color:#1a1a18;border-color:#888780}
+.yr-btn:hover{background:#f1f0e9}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.25rem}
+.metric{background:#ededea;border-radius:8px;padding:12px 14px}
+.metric-label{font-size:11px;color:#5f5e5a;margin-bottom:3px}
+.metric-val{font-size:20px;font-weight:600;color:#1a1a18}
+.metric-sub{font-size:11px;color:#888780;margin-top:1px}
+.card{background:#fff;border:1px solid #e0dfd8;border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.9rem}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#888780;margin-bottom:9px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:11px;color:#5f5e5a}
+.legend span{display:flex;align-items:center;gap:4px}
+.lsq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.bar-row{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:11px}
+.bar-label{width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5f5e5a;flex-shrink:0;text-align:right}
+.bar-track{flex:1;background:#ededea;border-radius:3px;height:18px;overflow:hidden;position:relative}
+.bar-seg{height:100%;display:inline-block;vertical-align:top}
+.bar-val{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:#1a1a18}
+.pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px}
+.pill-ok{background:#EAF3DE;color:#27500A}
+.pill-warn{background:#FAEEDA;color:#633806}
+.pill-bad{background:#FCEBEB;color:#791F1F}
+.alert-bar{background:#FAEEDA;border:1px solid #EF9F27;border-radius:8px;padding:8px 12px;font-size:12px;color:#633806;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.team-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#185FA5;flex-shrink:0}
+.lock-notice{background:#ededea;border-radius:8px;padding:10px 14px;font-size:12px;color:#5f5e5a;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}.bar-label{width:110px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <h1>Dashboard Jurídico · Fila Contratos</h1>
+  <p>Grupo Salta Educação · Jan 2023 – Jun 2026 · 10.453 chamados</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('dash',this)"><i class="ti ti-chart-bar" style="font-size:14px;margin-right:4px"></i>Dashboard</button>
+</div>
+
+<div id="tab-dash" class="tab-content active">
+
+  <div class="year-filters">
+    <button class="yr-btn active" onclick="setAno('todos',this)">Todos os anos</button>
+    <button class="yr-btn" onclick="setAno('2023',this)">2023</button>
+    <button class="yr-btn" onclick="setAno('2024',this)">2024</button>
+    <button class="yr-btn" onclick="setAno('2025',this)">2025</button>
+    <button class="yr-btn" onclick="setAno('2026',this)">2026 <span style="font-size:10px;opacity:.7">(em andamento)</span></button>
+  </div>
+
+  <div id="alert-andamento" class="alert-bar" style="display:none">
+    <i class="ti ti-info-circle"></i>
+    <span>Jun/2026 está em andamento (até dia 16). Os números deste mês são parciais.</span>
+  </div>
+
+  <div class="metric-grid" id="metrics"></div>
+
+  <div class="card">
+    <div class="sec-label">Volume mensal de chamados</div>
+    <div class="legend">
+      <span><span class="lsq" style="background:#534AB7"></span>Total</span>
+      <span><span class="lsq" style="background:#639922"></span>Com êxito</span>
+      <span><span class="lsq" style="background:#F09595"></span>Sem êxito / outros</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px"><canvas id="chartMes" role="img" aria-label="Volume mensal de chamados por status"></canvas></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="sec-label">Status dos chamados</div>
+      <div style="position:relative;width:100%;height:180px"><canvas id="chartStatus" role="img" aria-label="Distribuição de status"></canvas></div>
+      <div class="legend" style="margin-top:8px">
+        <span><span class="lsq" style="background:#639922"></span><span id="leg-exito"></span></span>
+        <span><span class="lsq" style="background:#E24B4A"></span><span id="leg-sem"></span></span>
+        <span><span class="lsq" style="background:#888780"></span><span id="leg-canc"></span></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-label">Evolução do SLA por mês</div>
+      <div style="position:relative;width:100%;height:180px"><canvas id="chartSla" role="img" aria-label="Evolução mensal do SLA"></canvas></div>
+      <div class="legend" style="margin-top:8px">
+        <span><span class="lsq" style="background:#85B7EB"></span><span id="leg-dentro"></span></span>
+        <span><span class="lsq" style="background:#F09595"></span><span id="leg-fora"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">% de êxito por tipo de serviço</div>
+    <div id="barServico"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Volume por marca</div>
+    <div id="barMarca"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Top 15 unidades</div>
+    <div id="barUnidade"></div>
+  </div>
+
+</div>
+
+  <div class="card">
+    <div class="sec-label">Produtividade individual · Contratos · Jan 2023 – Jun 2026</div>
+    <div id="teamTable"></div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const D = {"todos":{"total":10453,"exito":8073,"sem":2074,"cancelado":162,"outros":144,"dentro":6218,"fora":4066,"pct_exito":77.2,"pct_sem":19.8,"pct_dentro":60.5,"pct_fora":39.5,"meses":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"vol_total":[216,223,214,204,288,143,286,153,135,168,203,239,413,350,301,237,215,171,257,332,178,146,168,232,451,379,303,158,261,242,223,256,264,245,232,351,390,308,179,232,269,238],"vol_exito":[160,176,149,160,219,94,178,113,100,119,108,177,317,267,235,174,165,136,208,246,120,102,135,174,373,290,251,130,224,189,187,193,226,204,200,279,360,272,154,207,222,80],"sla_dentro":[123,53,47,34,133,125,216,96,75,88,140,131,262,152,94,113,116,74,111,246,140,127,140,180,375,304,245,93,93,137,138,185,191,97,113,270,360,218,108,67,83,125],"sla_fora":[93,170,167,170,155,18,70,57,60,80,60,98,144,197,203,123,99,97,145,86,38,19,28,32,60,45,35,48,136,101,85,71,73,148,119,81,30,90,71,165,186,113],"srv_labels":["Aditivo","Prest. Serviço Genérico","Contrato Outros","Prest. Serviço Outros","Escolinha","Obra","Cantina","Rescisão: Notificação","Uniforme","Notificação Geral","Dúvidas cláusulas","Parceria Outros"],"srv_total":[2344,1207,1015,957,841,757,547,278,249,248,208,194],"srv_exito":[1722,848,869,691,748,578,516,233,199,208,163,97],"srv_sem":[534,323,113,253,73,159,27,35,43,24,41,96],"marca_labels":["Holding","Elite","Alfa","Pensi","Coleguium","pH","Anglo","Nota","Sigma","Abaco","ISO","Master","CEI","Ideal","Lato"],"marca_vals":[2895,1917,974,774,468,447,380,274,197,193,182,158,156,152,147],"unid_labels":["Holding Supply","Holding CSC","Holding TI","Elite Núcleo","Coleguium Núcleo","Holding G&G","Sigma 910 Norte","Nosso CEI R. Galvão","Holding Pedagógico","Holding Resp. Social","Holding Infra Obras","Pensi Núcleo","Elite São José - EF","Alfa PG 2","Pitágoras Barcarena"],"unid_vals":[1129,1049,167,147,129,125,113,104,96,95,94,86,76,74,71]},"2023":{"total":2472,"exito":1753,"sem":687,"cancelado":32,"outros":0,"dentro":1261,"fora":1198,"pct_exito":70.9,"pct_sem":27.8,"pct_dentro":51.3,"pct_fora":48.7,"meses":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12"],"vol_total":[216,223,214,204,288,143,286,153,135,168,203,239],"vol_exito":[160,176,149,160,219,94,178,113,100,119,108,177],"sla_dentro":[123,53,47,34,133,125,216,96,75,88,140,131],"sla_fora":[93,170,167,170,155,18,70,57,60,80,60,98],"srv_labels":["Prest. Serviço Outros","Aditivo","Cantina","Escolinha","Parceria Outros","Prest. Serviço Reforma","Prest. Serviço Genérico","Prest. Serviço Ampliação","Obra","Dúvidas cláusulas","Rescisão: Notificação","Parceria Repasse"],"srv_total":[702,518,192,173,166,150,115,65,64,58,58,36],"srv_exito":[521,343,173,147,76,112,59,48,56,36,44,26],"srv_sem":[168,170,18,22,89,38,54,17,6,21,13,10],"marca_labels":["Holding","Elite","Alfa","Pensi","pH","Coleguium","Nota","ISO","Sigma","Master","Anglo","Lato","CEI","Integrado","Ideal"],"marca_vals":[637,447,240,198,151,151,123,68,55,45,40,34,33,32,30],"unid_labels":["Holding CSC","Holding Supply","Coleguium Núcleo","Holding TI","Elite Núcleo","Holding Infra","Holding Resp. Social","Sigma 910 Norte","pH Barra 1","Elite SJP Centro","Alfa Núcleo","Central EscExc","pH Tijuca 1","Nota 10 Gal. Osório","Nota 10 Int. Dourados"],"unid_vals":[236,201,61,40,39,37,37,33,30,24,22,22,21,21,21]},"2024":{"total":3000,"exito":2279,"sem":674,"cancelado":47,"outros":0,"dentro":1755,"fora":1211,"pct_exito":76.0,"pct_sem":22.5,"pct_dentro":59.2,"pct_fora":40.8,"meses":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12"],"vol_total":[413,350,301,237,215,171,257,332,178,146,168,232],"vol_exito":[317,267,235,174,165,136,208,246,120,102,135,174],"sla_dentro":[262,152,94,113,116,74,111,246,140,127,140,180],"sla_fora":[144,197,203,123,99,97,145,86,38,19,28,32],"srv_labels":["Prest. Serviço Genérico","Aditivo","Contrato Outros","Obra","Prest. Serviço Outros","Escolinha","Cantina","Dúvidas cláusulas","Rescisão: Notificação","Uniforme","Fornecimento Alimentos","Não informado"],"srv_total":[607,544,273,240,218,198,154,91,85,75,47,47],"srv_exito":[429,434,214,162,147,170,152,84,68,53,42,37],"srv_sem":[161,103,53,75,71,27,2,7,11,22,5,6],"marca_labels":["Holding","Elite","Alfa","Pensi","pH","Coleguium","Anglo","Sigma","Nota","Nosso","Lato","Ideal","Master","ISO","CEI"],"marca_vals":[921,517,345,211,118,116,89,75,70,60,57,56,52,49,46],"unid_labels":["Holding CSC","Holding Supply","Sigma 910 Norte","Elite Núcleo","Holding TI","Nosso CEI R. Galvão","Holding Infra","Coleguium Núcleo","Holding G&G","Holding Pedagógico","Alfa Plazza Cascavel","Lato Adrianópolis","Alfa PG 2","pH Jockey","Alfa Blumenau"],"unid_vals":[359,353,57,54,46,45,36,33,33,31,28,26,25,25,25]},"2025":{"total":3365,"exito":2746,"sem":556,"cancelado":63,"outros":0,"dentro":2241,"fora":1002,"pct_exito":81.6,"pct_sem":16.5,"pct_dentro":69.1,"pct_fora":30.9,"meses":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12"],"vol_total":[451,379,303,158,261,242,223,256,264,245,232,351],"vol_exito":[373,290,251,130,224,189,187,193,226,204,200,279],"sla_dentro":[375,304,245,93,93,137,138,185,191,97,113,270],"sla_fora":[60,45,35,48,136,101,85,71,73,148,119,81],"srv_labels":["Aditivo","Contrato Outros","Prest. Serviço Genérico","Obra","Escolinha","Cantina","Notificação Geral","Rescisão: Notificação","Uniforme","Rescisão: Distrato","Fornecimento Produtos","Cessão Direitos Autorais"],"srv_total":[806,595,349,298,273,145,129,99,86,80,65,54],"srv_exito":[604,525,247,222,257,141,117,89,72,74,54,48],"srv_sem":[188,56,96,66,16,2,10,7,9,6,9,6],"marca_labels":["Holding","Elite","Alfa","Pensi","Anglo","Abaco","Coleguium","pH","Upaon","Motivo","Nota","CEI","Ideal","Sigma","ISO"],"marca_vals":[1013,603,239,222,178,133,130,96,70,56,54,54,53,49,49],"unid_labels":["Holding CSC","Holding Supply","Holding TI","Holding Pedagógico","Elite Núcleo","Holding G&G","Abaco SBC 2","Abaco Sumaré","Pensi Núcleo","Nosso CEI R. Galvão","Upaon São Luís","Col. do Salvador","Coleguium Núcleo","Abaco Ipiranga","Anglo Guarulhos"],"unid_vals":[401,374,71,53,44,43,40,33,31,30,30,29,29,28,28]},"2026":{"total":1616,"exito":1295,"sem":157,"cancelado":20,"outros":144,"dentro":961,"fora":655,"pct_exito":80.1,"pct_sem":9.7,"pct_dentro":59.5,"pct_fora":40.5,"meses":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"vol_total":[390,308,179,232,269,238],"vol_exito":[360,272,154,207,222,80],"sla_dentro":[360,218,108,67,83,125],"sla_fora":[30,90,71,165,186,113],"srv_labels":["Aditivo","Escolinha","Obra","Contrato Outros","Prest. Serviço Genérico","Uniforme","Notificação Geral","Cantina","Fornecimento Alimentos","Rescisão: Notificação","Locação","Parceria Genérico"],"srv_total":[476,197,155,138,136,86,72,56,43,36,35,31],"srv_exito":[341,174,138,122,113,72,54,50,39,32,28,22],"srv_sem":[73,8,12,4,12,12,4,5,2,4,0,5],"marca_labels":["Elite","Holding","Alfa","Pensi","pH","Anglo","Coleguium","Abaco","Antares","Impulso","Nosso","Nota","CEI","Lato","Master"],"marca_vals":[350,324,150,143,82,73,71,51,36,36,28,27,23,22,22],"unid_labels":["Holding Supply","Holding CSC","Holding G&G","Nosso CEI R. Galvão","Alfa PG 2","Abaco Ipiranga","Santi Paraíso","Abaco SBC 2","Elite Dourado","Col. Int. Carajás","Anglo Paulínia 1","Pensi Núcleo","pH Ilha Pura","Elite Curitiba","Alfa Chapecó"],"unid_vals":[201,53,29,19,16,16,16,15,14,14,13,13,12,12,12]}};
+
+
+let chartMes, chartStatus, chartSla;
+
+function mesLabel(m){const[y,mo]=m.split('-');const ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];return ms[parseInt(mo)-1]+'/'+y.slice(2)}
+function pillDias(d){if(d<=15)return`<span class="pill pill-ok">${d}d méd.</span>`;if(d<=30)return`<span class="pill pill-warn">${d}d méd.</span>`;return`<span class="pill pill-bad">${d}d méd.</span>`}
+function pillPct(p){if(p>=80)return`<span class="pill pill-ok">${p}%</span>`;if(p>=70)return`<span class="pill pill-warn">${p}%</span>`;return`<span class="pill pill-bad">${p}%</span>`}
+
+function render(ano){
+  const d=D[ano];
+  document.getElementById('alert-andamento').style.display=ano==='2026'?'flex':'none';
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="metric-label">Total chamados</div><div class="metric-val">${d.total.toLocaleString('pt-BR')}</div></div>
+    <div class="metric"><div class="metric-label">Com êxito</div><div class="metric-val" style="color:#3B6D11">${d.pct_exito}%</div><div class="metric-sub">${d.exito.toLocaleString('pt-BR')} chamados</div></div>
+    <div class="metric"><div class="metric-label">Sem êxito</div><div class="metric-val" style="color:#A32D2D">${d.pct_sem}%</div><div class="metric-sub">${d.sem.toLocaleString('pt-BR')} chamados</div></div>
+    <div class="metric"><div class="metric-label">Dentro do SLA</div><div class="metric-val" style="color:#185FA5">${d.pct_dentro}%</div><div class="metric-sub">${d.dentro.toLocaleString('pt-BR')} chamados</div></div>
+    <div class="metric"><div class="metric-label">Fora do SLA</div><div class="metric-val" style="color:#854F0B">${d.pct_fora}%</div><div class="metric-sub">${d.fora.toLocaleString('pt-BR')} chamados</div></div>`;
+
+  const labels=d.meses.map(mesLabel);
+  const outros=d.vol_total.map((t,i)=>t-d.vol_exito[i]);
+  if(chartMes)chartMes.destroy();
+  chartMes=new Chart(document.getElementById('chartMes'),{type:'bar',data:{labels,datasets:[{label:'Total',data:d.vol_total,type:'line',borderColor:'#7F77DD',backgroundColor:'rgba(127,119,221,0.08)',tension:0.3,fill:true,pointRadius:0,borderWidth:1.5},{label:'Com êxito',data:d.vol_exito,backgroundColor:'#97C459',borderWidth:0,borderRadius:2,stack:'s'},{label:'Sem êxito/outros',data:outros,backgroundColor:'#F09595',borderWidth:0,borderRadius:2,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},autoSkip:true,maxTicksLimit:12,maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+  document.getElementById('leg-exito').textContent=`Com êxito ${Math.round(d.exito/d.total*100)}%`;
+  document.getElementById('leg-sem').textContent=`Sem êxito ${Math.round(d.sem/d.total*100)}%`;
+  document.getElementById('leg-canc').textContent=`Cancelado ${Math.round(d.cancelado/d.total*100)}%`;
+  if(chartStatus)chartStatus.destroy();
+  chartStatus=new Chart(document.getElementById('chartStatus'),{type:'doughnut',data:{labels:['Com êxito','Sem êxito','Cancelado','Outros'],datasets:[{data:[d.exito,d.sem,d.cancelado,d.outros],backgroundColor:['#639922','#E24B4A','#888780','#EF9F27'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw.toLocaleString('pt-BR')}}}}});
+
+  document.getElementById('leg-dentro').textContent=`Dentro ${Math.round(d.dentro/(d.dentro+d.fora)*100)}%`;
+  document.getElementById('leg-fora').textContent=`Fora ${Math.round(d.fora/(d.dentro+d.fora)*100)}%`;
+  if(chartSla)chartSla.destroy();
+  chartSla=new Chart(document.getElementById('chartSla'),{type:'bar',data:{labels:d.meses.map(mesLabel),datasets:[{label:'Dentro do SLA',data:d.sla_dentro,backgroundColor:'#85B7EB',borderWidth:0,borderRadius:2,stack:'s'},{label:'Fora do SLA',data:d.sla_fora,backgroundColor:'#F09595',borderWidth:0,borderRadius:2,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},autoSkip:true,maxTicksLimit:10,maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+  const maxS=d.srv_total[0]||1;
+  document.getElementById('barServico').innerHTML=`<div class="legend" style="margin-bottom:10px"><span><span class="lsq" style="background:#97C459"></span>Com êxito</span><span><span class="lsq" style="background:#F09595"></span>Sem êxito</span><span><span class="lsq" style="background:#D3D1C7"></span>Outros</span></div>`+d.srv_labels.map((s,i)=>{const t=d.srv_total[i],e=d.srv_exito[i],sem=d.srv_sem[i];const pE=Math.round(e/t*100),pS=Math.round(sem/t*100),pO=100-pE-pS;const bW=Math.round(t/maxS*100);return`<div class="bar-row"><div class="bar-label">${s}</div><div class="bar-track" style="width:${bW}%;min-width:60px"><div class="bar-seg" style="width:${pE}%;background:#97C459"></div><div class="bar-seg" style="width:${pS}%;background:#F09595"></div><div class="bar-seg" style="width:${pO}%;background:#D3D1C7"></div><span class="bar-val">${pE}%</span></div><span style="font-size:10px;color:#888780;white-space:nowrap">${t.toLocaleString('pt-BR')} total</span></div>`}).join('');
+
+  const maxM=d.marca_vals[0]||1;
+  document.getElementById('barMarca').innerHTML=d.marca_labels.map((m,i)=>{const p=Math.round(d.marca_vals[i]/maxM*100);return`<div class="bar-row"><div class="bar-label">${m}</div><div class="bar-track"><div class="bar-seg" style="width:${p}%;background:#9FE1CB"></div><span class="bar-val" style="color:#04342C">${d.marca_vals[i].toLocaleString('pt-BR')}</span></div></div>`}).join('');
+
+  const maxU=d.unid_vals[0]||1;
+  document.getElementById('barUnidade').innerHTML=d.unid_labels.map((u,i)=>{const p=Math.round(d.unid_vals[i]/maxU*100);return`<div class="bar-row"><div class="bar-label">${u}</div><div class="bar-track"><div class="bar-seg" style="width:${p}%;background:#B5D4F4"></div><span class="bar-val" style="color:#042C53">${d.unid_vals[i].toLocaleString('pt-BR')}</span></div></div>`}).join('');
+}
+
+function setAno(ano,btn){
+  document.querySelectorAll('.yr-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render(ano);
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  if(id==='time')renderTeam();
+}
+
+function renderTeam_disabled(){
+  const el=document.getElementById('teamTable');
+  if(el.innerHTML)return;
+  el.innerHTML=`<div style="display:flex;font-size:10px;color:#888780;margin-bottom:8px;padding:0 0 6px 36px;border-bottom:1px solid #e0dfd8;gap:8px"><div style="flex:1">Nome</div><div style="min-width:90px;text-align:right">Total</div><div style="min-width:70px;text-align:right">% êxito</div><div style="min-width:75px;text-align:right">Tempo médio</div></div>`+TEAM.map(p=>{const ini=p.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();return`<div class="team-row"><div class="avatar">${ini}</div><div style="flex:1;font-weight:500">${p.name}</div><div style="min-width:90px;text-align:right;color:#5f5e5a">${p.total.toLocaleString('pt-BR')} cham.</div><div style="min-width:70px;text-align:right">${pillPct(p.pct_exito)}</div><div style="min-width:75px;text-align:right">${pillDias(p.avg_dias)}</div></div>`}).join('')+`<div style="font-size:11px;color:#888780;margin-top:12px">Tempo médio: verde ≤15d · amarelo ≤30d · vermelho >30d</div>`;
+}
+
+render('todos');
+</script>
+</body>
+</html>
